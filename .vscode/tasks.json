@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Test: Run All Packages (Fast)",
+            "type": "shell",
+            "command": "go test ./...",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": "$go"
+        },
+        {
+            "label": "Test: All Packages with Coverage and Verbose",
+            "type": "shell",
+            "command": "go test ./... -v -cover",
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": "$go"
+        },
+        {
+            "label": "Test: View Coverage Report (HTML)",
+            "type": "shell",
+            "command": "go test ./... -coverprofile=coverage.out && go tool cover -html=coverage.out",
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test: Current Package",
+            "type": "shell",
+            "command": "go test -v ./...",
+            "options": {
+                // This ensures 'go test' runs against the package containing the active file
+                "cwd": "${fileDirname}" 
+            },
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": "$go"
+        }
+    ]
+}
